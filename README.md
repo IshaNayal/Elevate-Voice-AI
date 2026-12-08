@@ -20,7 +20,7 @@ And the best part? It can communicate in Hindi, English, Telugu, and mixed-langu
 
 ---
 
-## 🎯 The Problem We're Solving
+## 🎯 The Problem I am Solving
 
 Sales teams spend a considerable amount of time on repetitive activities:
 
@@ -191,9 +191,9 @@ The initial use case focuses on qualifying potential customers interested in e-c
 
 ---
 
-## 🌍 Our Vision
+## 🌍  Vision
 
-We believe the future of business communication will be conversational.
+I believe the future of business communication will be conversational.
 
 AI should do more than answer questions. It should understand customer needs, take meaningful actions, and help businesses move closer to their goals.
 
@@ -209,17 +209,13 @@ ElevateVoice AI is currently under active development.
 
 The initial backend foundation has been established, and the core product capabilities are being developed incrementally.
 
-Our focus is on building a working end-to-end experience rather than just another AI chatbot demo.
+The focus is on building a working end-to-end experience rather than just another AI chatbot demo.
 
 ---
 
 ## 👩‍💻 Created By
 
 **Isha Nayal**
-
-B.Tech — Computer Science and Information Technology
-
-Interested in building practical AI products at the intersection of conversational AI, automation, and business workflows.
 
 [GitHub Profile](https://github.com/IshaNayal)
 
