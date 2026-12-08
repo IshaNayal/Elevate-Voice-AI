@@ -504,3 +504,84 @@ not yet a working voice agent.
 
 That distinction matters: the next milestones will turn this foundation
 into an actual real-time multilingual sales agent.
+15. Remaining Day 1 tasks — original CORE roadmap
+The initial backend foundation and the minimum health-check DoD are complete. However, the original Day 1 [CORE] roadmap also includes runtime, local infrastructure and provider-account readiness. These tasks remain open and must be verified before marking the full Day 1 checklist as 100% complete.
+Remaining task tracker
+Task	Required outcome	Status
+Pipecat setup	Install a compatible Pipecat version in the project environment and verify a minimal import/basic runtime setup	Pending
+Docker Compose	Add a docker-compose.yml (or compose.yaml) for local infrastructure	Pending
+PostgreSQL	Start a PostgreSQL container and verify that it is healthy/reachable	Pending
+Redis	Start a Redis container and verify that it is healthy/reachable	Pending
+Telephony provider	Confirm Twilio or Plivo account access and the required voice/phone-number configuration	Not yet verified
+Meta WhatsApp	Confirm Meta Business/WhatsApp setup and access to the required WhatsApp Business Platform configuration	Not yet verified
+Final integration check	Re-run the FastAPI health endpoint and check that the local infrastructure starts successfully	Pending
+Documentation update	Record actual commands, versions, configuration decisions, errors and test results for these tasks	Pending
+
+
+15.1 Pipecat setup
+Goal: Add the voice-agent runtime foundation.
+
+Planned work:
+1. Check Pipecat's current Python and dependency requirements before installing.
+2. Confirm compatibility with the project's Python 3.10 environment.
+3. Install a compatible version only after checking requirements.
+4. Verify the package import and a minimal setup.
+5. Record the installed version and any compatibility issue.
+Acceptance evidence: successful installation, recorded version and a minimal import/runtime check. A successful install alone does not mean the complete voice pipeline is implemented.
+15.2 Docker Compose, PostgreSQL and Redis
+Goal: Make the core local infrastructure reproducible.
+
+Planned work:
+1. Create a Docker Compose configuration.
+2. Define a PostgreSQL service with a persistent volume and health check.
+3. Define a Redis service with a health check.
+4. Keep credentials/configuration outside committed source files, using environment variables and a local .env file.
+5. Start the services with Docker Compose.
+6. Verify both services are healthy and reachable.
+7. Confirm that the FastAPI application can still start.
+Acceptance evidence: Docker Compose starts both containers successfully; PostgreSQL and Redis pass their respective health/reachability checks.
+
+Security note: Do not commit real database passwords, tokens or other secrets. Keep local .env files ignored by Git and provide only placeholder values in .env.example.
+15.3 Telephony provider readiness — Twilio or Plivo
+Goal: Confirm that the project can access a telephony provider for the later calling integration.
+
+Planned work:
+1. Choose the provider for the prototype (Twilio or Plivo).
+2. Confirm account access.
+3. Check whether a suitable phone number is available and what verification or trial restrictions apply.
+4. Identify the credentials and webhook configuration needed for later development.
+5. Store credentials only in local environment variables; never commit them.
+Acceptance evidence: provider account access and required configuration are confirmed and documented. A live call or working media stream is a later integration milestone unless explicitly implemented and tested now.
+15.4 Meta WhatsApp readiness
+Goal: Confirm access to the WhatsApp Business Platform needed for later messaging.
+
+Planned work:
+1. Confirm access to Meta Business and the relevant WhatsApp Business Platform setup.
+2. Check the business/phone-number setup and any verification requirements.
+3. Identify the access token, phone-number ID and webhook configuration required by the future integration.
+4. Check template and opt-in requirements relevant to the planned customer messages.
+5. Keep tokens and secrets in local environment variables, not in Git.
+Acceptance evidence: access and setup requirements are confirmed and recorded. This does not mean WhatsApp message sending or template approval is complete.
+15.5 Final Day 1 verification
+Before closing the full Day 1 checklist:
+- [ ] Pipecat installation and minimal verification completed.
+- [ ] Docker Compose file created.
+- [ ] PostgreSQL container starts and passes its health check.
+- [ ] Redis container starts and passes its health check.
+- [ ] Twilio or Plivo account readiness checked and documented.
+- [ ] Meta WhatsApp account readiness checked and documented.
+- [ ] FastAPI /health still returns HTTP 200.
+- [ ] No secrets, .env files or virtual-environment files are staged for commit.
+- [ ] Updated Day 1 documentation is committed and pushed.
+15.6 Updated completion definition
+The original Day 1 roadmap's minimum Definition of Done is:
+/health returns HTTP 200.
+
+This condition has already been met. The broader Day 1 [CORE] checklist is not yet complete because Pipecat, Docker Compose with PostgreSQL and Redis, and provider-account readiness have not all been verified.
+
+Therefore:
+- Minimum health-check DoD: Complete.
+- FastAPI backend foundation: Complete.
+- Full Day 1 [CORE] checklist: In progress.
+- Overall ElevateVoice AI assignment: Still at an early implementation stage.
+Only change a task from Pending/Not yet verified to Complete after performing and checking the corresponding work. Update this log with the exact package versions, commands, outputs and any errors encountered rather than recording planned work as completed.
