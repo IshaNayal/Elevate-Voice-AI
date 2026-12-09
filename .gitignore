@@ -25,6 +25,9 @@ htmlcov/
 # Logs
 *.log
 
+# Progress notes
+/progress/
+
 # OS
 .DS_Store
 Thumbs.db
