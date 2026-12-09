@@ -5,7 +5,9 @@
 > **Day:** 02  
 > **Date:** 09 December 2026  
 > **Phase:** Voice Infrastructure, AI Integration & Outbound Telephony  
-> **Status:** Outbound Calling Successfully Tested | Real-Time Audio Streaming Pending
+> **Status:** Outbound Call Recorded as Successful | Gemini API Authentication Unverified | Real-Time Audio Streaming Pending
+
+> **Fact-check note (09 December 2026):** Repository state and package versions were checked against the current workspace. External Gemini/Twilio calls were not repeated. The latest available Gemini test record ends with `API_KEY_INVALID`; the earlier draft's claimed successful Gemini response was not supported by that record and has been removed.
 
 ---
 
@@ -30,7 +32,7 @@ The focus was on:
 |---|---|---|
 | Python environment | Create a compatible Python environment | Completed |
 | Pipecat installation | Install voice-agent runtime | Completed |
-| Gemini integration | Connect and test Gemini API | Completed |
+| Gemini integration | Add Gemini service and verify API access | Service added; API authentication unverified |
 | Twilio SDK | Install Twilio Python SDK | Completed |
 | Twilio account connection | Verify API credentials | Completed |
 | Ngrok setup | Expose local backend through HTTPS | Completed |
@@ -105,7 +107,7 @@ Command:
 The terminal displayed the active environment:
 
 ```text
-(.venv313) PS C:\Users\isha and gaurav\Desktop\Elevate-Voice-AI\Elevate-Voice-AI>
+(.venv313) PS <project-directory>
 ```
 
 ### Step 3: Verify Python Version
@@ -287,19 +289,16 @@ Command:
 python test_gemini.py
 ```
 
-Successful output:
+Latest available recorded result:
 
 ```text
-Gemini Response:
-
-I am ElevateVoice AI, your advanced conversational assistant
-designed to help you communicate, create, and elevate your
-ideas with clarity and impact.
+400 INVALID_ARGUMENT
+API_KEY_INVALID
 ```
 
 ### Result
 
-Gemini API connectivity was successfully verified.
+The Gemini SDK and service code are present, but successful API authentication and response generation are not verified. The latest available test record shows Google rejecting the configured API key. Retest only after confirming a valid key in the local `.env` file; never include the key in logs or documentation.
 
 **Important:** This was an isolated API test. Gemini has not yet been connected to the live telephone conversation pipeline.
 
@@ -322,25 +321,25 @@ The account was operating on a trial plan.
 | Component | Value |
 |---|---|
 | Provider | Twilio |
-| Number | +1 855 218 5204 |
+| Number | US toll-free Twilio number (value omitted) |
 | Number Type | US Toll-Free |
-| Monthly Number Fee | $2.15 |
+| Monthly Number Fee | $2.15 (recorded at setup; pricing can vary) |
 | Account Type | Trial |
 | Voice Capability | Available |
 
-The assignment's target number is:
+The assignment's target number is not reproduced here:
 
-`+91 8688664337`
+`[omitted]`
 
-A separate verified test number was used for initial call testing:
+A separate verified test number was used for initial call testing and is not reproduced here:
 
-`+91 85276 78861`
+`[omitted]`
 
 ### Important Trial Account Restrictions
 
 The Twilio trial account has restrictions.
 
-- Destination numbers generally need verification.
+- Trial accounts can call only verified destination numbers.
 - Trial calls may play an introductory announcement.
 - Some messaging capabilities require additional verification.
 - SMS/MMS and WhatsApp have separate setup and approval requirements.
@@ -354,7 +353,7 @@ The following variables were added to `.env`:
 ```env
 TWILIO_ACCOUNT_SID=your_actual_account_sid
 TWILIO_AUTH_TOKEN=your_actual_auth_token
-TWILIO_PHONE_NUMBER=+18552185204
+TWILIO_PHONE_NUMBER=your_twilio_number_in_e164_format
 ```
 
 Credentials remain local and must not be committed.
@@ -534,7 +533,7 @@ The actual token must remain private.
 Terminal 1:
 
 ```powershell
-cd "C:\Users\isha and gaurav\Desktop\Elevate-Voice-AI\Elevate-Voice-AI"
+cd "<project-directory>"
 
 .\.venv313\Scripts\Activate.ps1
 
@@ -551,20 +550,20 @@ Terminal 2:
 ngrok http 127.0.0.1:8000
 ```
 
-Ngrok generated the following public forwarding URL:
+Ngrok generated a temporary public forwarding URL. Its hostname is omitted because it can change and should not be reused:
 
 ```text
-https://flashy-creme-reopen.ngrok-free.dev
+https://YOUR-NGROK-DOMAIN.ngrok-free.dev
 ```
 
 This URL forwards requests to the local FastAPI server.
 
 ### Step 5: Verify the Public Endpoint
 
-The following endpoint was opened:
+The following endpoint was opened using the temporary hostname:
 
 ```text
-https://flashy-creme-reopen.ngrok-free.dev/health
+https://YOUR-NGROK-DOMAIN.ngrok-free.dev/health
 ```
 
 Successful response:
@@ -615,7 +614,7 @@ async def dial_customer(to_number: str):
         call = client.calls.create(
             to=to_number,
             from_=settings.TWILIO_PHONE_NUMBER,
-            url="https://flashy-creme-reopen.ngrok-free.dev/api/v1/voice/twiml",
+            url="https://YOUR-NGROK-DOMAIN.ngrok-free.dev/api/v1/voice/twiml",
             method="POST"
         )
 
@@ -637,6 +636,8 @@ async def dial_customer(to_number: str):
             detail="Unable to initiate outbound call"
         )
 ```
+
+The hostname above is a placeholder for the temporary URL used during testing. The current route still hardcodes a tunnel URL; replace it whenever the active tunnel changes.
 
 The corresponding imports include:
 
@@ -670,7 +671,7 @@ The destination number was entered in E.164 format.
 Example:
 
 ```text
-+918527678861
++91XXXXXXXXXX
 ```
 
 ### Result
@@ -700,6 +701,8 @@ The objective was to verify that the complete connection between the FastAPI bac
 | Message | ElevateVoice AI welcome message |
 
 ### Testing Process
+
+The following is the outcome recorded during Day 2; the live call was not repeated during this fact-check.
 
 1. Started the FastAPI application.
 2. Started the Ngrok tunnel.
@@ -768,7 +771,7 @@ Always check the supported Python versions of major AI and voice libraries befor
 
 **Problem:**
 
-The initial Gemini API request returned:
+The latest available Gemini API test returned:
 
 ```text
 400 INVALID_ARGUMENT
@@ -777,13 +780,7 @@ API_KEY_INVALID
 
 **Solution:**
 
-A fresh API key was generated and configured in `.env`.
-
-The API key was not shared publicly.
-
-**Result:**
-
-Authentication was successfully verified with a subsequent API request.
+The recorded follow-up still reported the same error after a key replacement was attempted. The available evidence does not establish a successful authentication. Replace the local key with a valid Gemini API key and rerun the test before marking this integration complete.
 
 **Learning:**
 
@@ -791,33 +788,17 @@ API credentials should be validated independently before integrating an external
 
 ---
 
-### Issue 3: Gemini Model Not Available
+### Issue 3: Gemini Model Access Not Verified
 
 **Problem:**
 
-The initial test used:
+An earlier draft said that `gemini-2.5-flash` returned a model-not-available error and that switching to `gemini-3.5-flash-lite` fixed it. The available test record instead fails at API-key authentication, so it does not verify either model's availability to this account.
 
-```text
-gemini-2.5-flash
-```
-
-The API returned a 404 response indicating that the requested model was not available for the account.
-
-**Solution:**
-
-The model was changed to:
-
-```text
-gemini-3.5-flash-lite
-```
-
-The request then completed successfully.
+Google's current model documentation lists `gemini-3.5-flash-lite` as a model ID, but account access and a successful request still need to be tested with a valid key.
 
 **Learning:**
 
-A valid API key does not guarantee that every model is available to an account.
-
-Model availability should be verified before integration.
+Do not diagnose model availability from a request that failed authentication. Verify API-key validity first, then test model access.
 
 ---
 
@@ -842,7 +823,7 @@ The verified test destination was selected.
 The correct number was entered in international E.164 format:
 
 ```text
-+918527678861
++91XXXXXXXXXX
 ```
 
 **Result:**
@@ -862,7 +843,7 @@ Trial accounts have destination verification restrictions. Always validate the d
 A call attempt using a local-style number such as:
 
 ```text
-08527678861
+<local-format-number>
 ```
 
 returned Twilio error code:
@@ -876,7 +857,7 @@ returned Twilio error code:
 The destination was converted to the correct international format:
 
 ```text
-+918527678861
++91XXXXXXXXXX
 ```
 
 **Learning:**
@@ -993,7 +974,7 @@ Always verify the current working directory and active Python environment before
 | Preserve `.venv` | Avoid modifying the original Day 1 environment |
 | Install Pipecat separately | Prepare the voice runtime without prematurely building the pipeline |
 | Use Gemini API | Provide LLM inference for future voice conversations |
-| Use `gemini-3.5-flash-lite` | Initial Gemini model was unavailable to the account |
+| Use `gemini-3.5-flash-lite` | Current Google docs list the model; account access still needs a valid-key test |
 | Use Twilio | Enable real outbound PSTN calling |
 | Use a verified test number | Comply with trial account restrictions |
 | Use Ngrok | Expose the local backend to Twilio |
@@ -1018,46 +999,30 @@ This helps isolate problems between:
 
 ## 13. Current Project Structure
 
-The project now includes additional service and test files.
+The tracked project layout in the current checkout is:
 
 ```text
 Elevate-Voice-AI/
-│
 ├── app/
-│   │
-│   ├── api/
-│   │   ├── __init__.py
-│   │   └── routes.py
-│   │
+│   ├── api/routes.py
 │   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── logging.py
-│   │
 │   ├── services/
-│   │   ├── voice_agent.py
-│   │   └── gemini_service.py
-│   │
-│   ├── models/
-│   │
-│   ├── schemas/
-│   │
+│   │   ├── gemini_service.py
+│   │   └── voice_agent.py
 │   └── main.py
-│
-├── .env
-├── .env.example
+├── progress/
+│   ├── day_1.md
+│   └── day_2.md
 ├── .gitignore
-├── .venv/
-├── .venv313/
+├── README.md
+├── requirements.txt
 ├── test_gemini.py
-├── test_twilio.py
-├── day1.md
-└── README.md
+└── test_twilio.py
 ```
 
-*Note: This represents the intended current structure. Verify individual files locally before treating every entry as confirmed.*
+`.env` and virtual environments are local and excluded from this tracked-file view. No `.env.example` file is present in the current checkout. The development logs are located under `progress/`.
 
-The `.venv` and `.venv313` directories must remain excluded from Git.
+The current `GET /api/v1/voice/status` endpoint reports an initialized placeholder agent; it does not indicate that a live Pipecat pipeline is running.
 
 ---
 
@@ -1306,8 +1271,8 @@ Day 2 will be considered complete when:
 - [x] FastAPI dependencies installed in the new environment.
 - [x] Pipecat installed.
 - [x] Google GenAI SDK installed.
-- [x] Gemini API credentials configured.
-- [x] Gemini model request tested successfully.
+- [ ] Gemini API key authenticated successfully.
+- [ ] Gemini model request completed successfully.
 - [x] Twilio SDK installed.
 - [x] Twilio credentials configured.
 - [x] Twilio account connection verified.
@@ -1337,24 +1302,10 @@ Day 2 will be considered complete when:
 
 ## 17. Overall Progress Assessment
 
-The following percentages are approximate internal progress estimates, not official assignment scores.
+Percentages are omitted because no task-weighting method was defined. The checklists provide a more reproducible status:
 
-| Day | Estimated Completion | Remaining |
-|---|---:|---:|
-| Day 1 | 65% | 35% |
-| Day 2 | 45% | 55% |
-
-### Combined Progress
-
-Approximate combined progress:
-
-**55% completed**
-
-### Interpretation
-
-Day 1's backend foundation is established, but database, Docker and WhatsApp infrastructure remain pending.
-
-Day 2's outbound telephony flow is working, but the real-time audio pipeline has not yet been implemented.
+- Day 1: backend foundation established; database, Docker, Pipecat pipeline and WhatsApp work remain.
+- Day 2: static Twilio outbound-call flow recorded as working; Gemini API authentication is unverified; real-time audio streaming remains pending.
 
 ---
 
@@ -1363,9 +1314,9 @@ Day 2's outbound telephony flow is working, but the real-time audio pipeline has
 1. Managing multiple Python environments.
 2. Checking library compatibility before installation.
 3. Installing and verifying Pipecat.
-4. Connecting an external LLM using the Google GenAI SDK.
+4. Integrating the Google GenAI SDK at the code level.
 5. Managing API keys through environment variables.
-6. Troubleshooting unavailable Gemini models.
+6. Distinguishing API-key authentication failures from model-access failures.
 7. Connecting a Python backend to Twilio.
 8. Understanding Twilio trial account restrictions.
 9. Understanding E.164 phone number formatting.
@@ -1381,36 +1332,15 @@ Day 2's outbound telephony flow is working, but the real-time audio pipeline has
 
 ## 19. Next Development Session — Continuation Plan
 
-The next session should begin by revising both Day 1 and Day 2 development logs.
+The next session should continue from the verified repository state rather than repeat the documentation review.
 
-### First: Revise Day 1
+### First: Verify Gemini API Access
 
-Review:
+The latest available test record returned `API_KEY_INVALID`. Confirm a valid key locally, then rerun the isolated Gemini test before treating the model integration as complete.
 
-- FastAPI application structure.
-- Configuration and logging.
-- API routes.
-- Health endpoint.
-- Remaining Docker, PostgreSQL and Redis work.
-- Remaining WhatsApp integration.
+### Second: Continue Day 2
 
-### Second: Revise Day 2
-
-Review:
-
-- Python 3.13 environment.
-- Pipecat installation.
-- Gemini service.
-- Twilio account connection.
-- Ngrok tunnel.
-- TwiML webhook.
-- Outbound calling endpoint.
-- Successful test call.
-- Remaining Media Streams implementation.
-
-### Third: Continue Day 2
-
-The exact next milestone is:
+After Gemini access is verified or explicitly deferred, the next development milestone is:
 
 **Implement Twilio Media Streams WebSocket.**
 
@@ -1440,25 +1370,36 @@ Never share `.env`, Gemini API keys, Twilio Auth Tokens or Ngrok authentication 
 
 Day 2 moved ElevateVoice AI from a basic backend application to a working outbound telephony prototype.
 
-A compatible Python 3.13 environment was prepared, Pipecat was installed, Gemini API connectivity was verified and Twilio was successfully connected.
+A compatible Python 3.13 environment was prepared, Pipecat was installed and Twilio was connected. The Gemini SDK and service code are present, but the latest available test record returned `API_KEY_INVALID`; successful Gemini API access is not verified.
 
 The backend was exposed through Ngrok, allowing Twilio to access the local FastAPI application.
 
 A TwiML webhook and outbound calling endpoint were implemented.
 
-Most importantly, an actual outbound phone call was successfully placed, and the caller heard the ElevateVoice AI welcome message.
+The Day 2 test record says an outbound phone call was placed and the caller heard the ElevateVoice AI welcome message. This live result was not independently re-tested during this review.
 
-This confirms that the basic connection between the backend, public webhook and telephony provider is operational.
+If reproduced, this demonstrates the basic connection between the backend, public webhook and telephony provider.
 
 However, the application is not yet a real-time conversational voice agent.
 
 The next milestone is to establish Twilio Media Streams, receive caller audio, convert the audio format and return audio through the WebSocket connection.
 
-**Day 2 Outbound Calling Foundation: Completed.**
+**Day 2 Outbound Calling Foundation: Recorded as completed; live call not repeated during this review.**
 
 **Day 2 Real-Time Audio Streaming: In Progress.**
 
 ---
+
+## Fact-Check References (09 December 2026)
+
+- [Pipecat installation requirements](https://docs.pipecat.ai/pipecat/get-started/introduction): Python 3.11 or later; the project's Python 3.13.2 environment meets this requirement.
+- [Gemini 3.5 Flash-Lite model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite): confirms the model ID exists; it does not confirm that this account's key is valid or has access.
+- [Twilio trial account restrictions](https://www.twilio.com/docs/usage/trials): trial calls are restricted to verified numbers.
+- [Twilio Media Streams WebSocket messages](https://www.twilio.com/docs/voice/media-streams/websocket-messages): confirms Media Streams audio uses 8 kHz, mono `audio/x-mulaw`.
+- [Twilio Text-to-Speech voices and languages](https://www.twilio.com/docs/voice/twiml/say/text-speech): lists `en-IN` as a supported locale.
+- [Twilio US Voice pricing](https://www.twilio.com/en-us/voice/pricing/us): lists US toll-free number pricing at $2.15/month (pricing may change).
+
+Package versions were inspected in `.venv313`; external API requests and real phone calls were not repeated during this review.
 
 **End of Day 2 — ElevateVoice AI**
 

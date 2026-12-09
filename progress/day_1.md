@@ -71,7 +71,7 @@ The existing GitHub repository was cloned to the local machine.
 **Project Directory:**
 
 ```text
-C:\Users\isha and gaurav\Desktop\Elevate-Voice-AI\Elevate-Voice-AI
+<project-directory>
 ```
 
 ### Step 1: Create Virtual Environment
@@ -95,7 +95,7 @@ Command:
 The terminal displayed:
 
 ```text
-(.venv) PS C:\Users\isha and gaurav\Desktop\Elevate-Voice-AI\Elevate-Voice-AI>
+(.venv) PS <project-directory>
 ```
 
 ### Step 3: Verify Python Version
@@ -590,7 +590,8 @@ The application started successfully without the earlier route organization issu
 
 ## 12. Environment Variables Template
 
-A root-level `.env.example` template was prepared.
+The following is the intended structure for a root-level `.env.example` template.
+The current checkout does not contain a `.env.example` file, so this remains pending.
 
 ### Intended Structure
 
@@ -621,40 +622,24 @@ Before considering this task complete, verify that `.env.example` exists in the 
 
 ---
 
-## 13. Final Project Structure
+## 13. Day 1 Project Structure
 
-The backend foundation currently follows this structure:
+This is the intended Day 1 layout, not a verified snapshot of the current checkout.
+The development logs are stored under `progress/`, and `.env.example` is not present.
+The separate `.venv313` environment was added on Day 2.
 
 ```text
 Elevate-Voice-AI/
 │
 ├── app/
-│   │
-│   ├── api/
-│   │   ├── __init__.py
-│   │   └── routes.py
-│   │
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── logging.py
-│   │
-│   ├── services/
-│   │
-│   ├── models/
-│   │
-│   ├── schemas/
-│   │
-│   └── main.py
-│
-├── .env.example
+├── progress/
+│   └── day_1.md
 ├── .gitignore
-├── .venv/
-├── day1.md
-└── README.md
+├── README.md
+└── .venv/
 ```
 
-*Note: This represents the intended Day 1 structure. Verify that all listed files exist locally and are tracked where appropriate.*
+The `.venv/` directory is local and should not be tracked by Git.
 
 ---
 
@@ -801,7 +786,7 @@ The Day 1 development log was prepared separately.
 Suggested commands:
 
 ```powershell
-git add day1.md
+git add progress/day_1.md
 git status
 git commit -m "docs: add Day 1 development log"
 git push origin main
